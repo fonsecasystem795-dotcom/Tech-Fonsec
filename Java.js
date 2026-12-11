@@ -48,7 +48,11 @@ const phrases = [
   '⚡ Reparación de Hardware',
   '🎮 Cambios De Jostick: Xbox, PlayStation',
   '💻 Laptops y PCs: Diagnóstico Premium',
+  '🖨️ Impresoras Epson & Brother: Mantenimiento Profundo',
+  '📺 Televisores: Pantallas, LEDs, Tarjetas y Fuentes',
+  '📱 Celulares: Diagnóstico Profundo de Placa',
   '🦠 Eliminamos Virus y Malware',
+  '🔥 PROMO: Office 2027 + Windows Solo $75.000',
   '🔧 Te Damos Garantía',
   '🚀 Tu Tecnología al Máximo Rendimiento',
   '🏆 +500 Equipos Reparados con Éxito',
@@ -299,7 +303,7 @@ if (cotizarForm) {
     const btn = cotizarForm.querySelector('.btn-submit');
     btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Enviando...';
     btn.disabled  = true;
-    const labels  = { pc:'🖥️ PC de Escritorio', laptop:'💻 Laptop', xbox:'🎮 Xbox', playstation:'🎮 PlayStation', celular:'📱 Celular', otro:'🔧 Otro' };
+    const labels  = { pc:'🖥️ PC de Escritorio', laptop:'💻 Laptop', xbox:'🎮 Xbox', playstation:'🎮 PlayStation', celular:'📱 Celular', impresora:'🖨️ Impresora', televisor:'📺 Televisor / Pantalla', otro:'🔧 Otro' };
     setTimeout(() => {
       const msg = `Hola Fonsec Necesito de tu ayuda con un equipo\n\n📋 *COTIZACIÓN*\n👤 Nombre: ${nombre}\n📞 Teléfono: ${telefono}\n🖥️ Equipo: ${labels[equipo]||equipo}\n📝 Descripción: ${descripcion}`;
       window.open(`https://wa.me/573043469821?text=${encodeURIComponent(msg)}`, '_blank');
@@ -479,6 +483,18 @@ const SERVICE_DATA = {
       '🔄 Actualizaciones automáticas incluidas',
     ]
   },
+  'pc-office-promo': {
+    icon: '🔥', title: '🔥 PROMO: Office 2027 + Windows',
+    sub: 'Antes $122.000 → ¡AHORA SOLO $75.000! Licencia activada + pack completo + instalación incluida.',
+    items: [
+      '📦 Microsoft Office 2027 completo (Word, Excel, PowerPoint, OneNote)',
+      '🪟 Licencia de Windows activada',
+      '💾 Instalación y configuración incluidas',
+      '🔄 Actualizaciones automáticas',
+      '✅ Activación original garantizada',
+      '⚡ Listo el mismo día en nuestro laboratorio',
+    ]
+  },
   'pc-virus': {
     icon: '🦠', title: 'Eliminación de Virus y Malware',
     sub: 'Limpiamos tu PC de virus, malware, spyware y amenazas.',
@@ -653,6 +669,236 @@ const SERVICE_DATA = {
       '📋 Informe detallado con cotización de reparación',
     ]
   },
+  'cel-profundo': {
+    icon: '🧠', title: 'Diagnóstico Profundo de Placa',
+    sub: 'Revisión a nivel de componente electrónico de tu celular.',
+    items: [
+      '🔬 Análisis de placa base con microscopio',
+      '⚡ Medición de voltajes y continuidad',
+      '🔍 Detección de componentes quemados o cortocircuitados',
+      '🧪 Prueba de carga, USB y circuito de potencia',
+      '📋 Reporte detallado de la falla encontrada',
+      '💰 Cotización exacta antes de cualquier reparación',
+    ]
+  },
+  'cel-camara': {
+    icon: '📷', title: 'Cambio de Cámara',
+    sub: 'Cámara frontal o trasera nueva, con enfoque perfecto.',
+    items: [
+      '🔍 Diagnóstico de la cámara dañada',
+      '📦 Módulo de cámara de calidad garantizada',
+      '🔧 Cambio profesional sin dañar flex ni placa',
+      '📸 Prueba de enfoque, video y fotos',
+      '🧼 Limpieza de lente incluida',
+      '✅ Garantía en el repuesto instalado',
+    ]
+  },
+  'cel-fallas': {
+    icon: '🩺', title: 'Reparación de Fallas Eléctricas',
+    sub: 'No enciende, se apaga solo, calentamiento o fallas raras.',
+    items: [
+      '🔌 Revisión del circuito de carga y DC jack',
+      '🔋 Análisis del circuito de batería y BMS',
+      '🌡️ Solución de sobrecalentamiento',
+      '⚡ Reparación de cortocircuitos en placa',
+      '🔧 Revisión de botones de encendido y volumen',
+      '✅ Prueba de funcionamiento completo',
+    ]
+  },
+  'cel-otros': {
+    icon: '🔧', title: 'Botones, Altavoces, Micrófono & Más',
+    sub: 'El servicio que tu celular necesite, lo hacemos.',
+    items: [
+      '🔘 Reparación de botones físicos y flex',
+      '🔊 Cambio de altavoces y auricular',
+      '🎤 Revisión y cambio de micrófonos',
+      '📶 Reparación de WiFi, Bluetooth y señal',
+      '📶 Liberación de cuenta / FRP (según modelo)',
+      '🧼 Limpieza general y mantenimiento',
+    ]
+  },
+  // IMPRESORAS
+  'imp-diagnostico': {
+    icon: '🔍', title: 'Diagnóstico de Impresora',
+    sub: 'Diagnóstico completo por solo $20.000 — Epson, Brother, HP, Canon.',
+    items: [
+      '🖨️ Revisión completa de mecánica y electrónica',
+      '💧 Prueba de cabezal e inyectores',
+      '📄 Impresión de prueba para evaluar calidad',
+      '🔍 Detección de atascos, errores y códigos',
+      '📋 Informe con fallas encontradas y cotización',
+      '💰 Cotización del mantenimiento sin compromiso',
+    ]
+  },
+  'imp-cabezal': {
+    icon: '💧', title: 'Limpieza de Cabezal (Print Head)',
+    sub: 'Cabezal limpio = impresión nítida y colores perfectos.',
+    items: [
+      '💧 Desmontaje y limpieza profunda del print head',
+      '🚿 Destape de inyectores con solución ultrasónica',
+      '🧪 Prueba de boquillas una por una',
+      '🎨 Verificación de los 4 colores (CMYK)',
+      '🧹 Limpieza de rieles, carro y sensores',
+      '✅ Impresión de prueba final',
+    ]
+  },
+  'imp-inyectores': {
+    icon: '🚿', title: 'Inyectores Tapados / Desbloqueo',
+    sub: 'Adiós a las líneas blancas y los colores faltantes.',
+    items: [
+      '🚿 Destape de inyectores tapados o secos',
+      '💉 Limpieza con solución de limpieza profesional',
+      '🧪 Tratamiento ultrasónico si es necesario',
+      '📄 Prueba de impresión por color',
+      '🔄 Calibración de cabezal incluida',
+      '✅ Garantía en el destape realizado',
+    ]
+  },
+  'imp-mantenimiento': {
+    icon: '🔧', title: 'Mantenimiento Preventivo Profundo',
+    sub: 'Tu impresora como nueva: limpia por dentro y por fuera.',
+    items: [
+      '🧼 Desarme parcial y limpieza profunda',
+      '🌫️ Eliminación de polvo, tinta seca y residuos',
+      '⚙️ Revisión de engranajes, correas y poleas',
+      '🧴 Lubricación de partes móviles',
+      '📄 Calibración y alineación de impresión',
+      '✅ Prueba final completa',
+    ]
+  },
+  'imp-tinta': {
+    icon: '🎨', title: 'Limpieza de Manchas y Tinta',
+    sub: 'Adiós a las manchas, rayas y empastes en tus impresiones.',
+    items: [
+      '🧴 Limpieza de rieles y carro de impresión',
+      '💧 Eliminación de tinta seca acumulada',
+      '🧽 Limpieza de rodillos y placas',
+      '📄 Prueba de impresión sin manchas',
+      '🔧 Ajuste de presión de impresión',
+      '✅ Resultado: hojas limpias y uniformes',
+    ]
+  },
+  'imp-hardware': {
+    icon: '🛠️', title: 'Reparación de Hardware y Rodillos',
+    sub: 'Reparamos la mecánica: rodillos, motores, sensores y más.',
+    items: [
+      '🔍 Diagnóstico de fallas mecánicas',
+      '🛞 Cambio de rodillos de agarre y prensado',
+      '⚙️ Reparación de motores y engranajes',
+      '🔌 Revisión de sensores y fin de carrera',
+      '🧲 Reparación de electroimanes (Brother)',
+      '✅ Prueba de impresión y escaneo completo',
+    ]
+  },
+  'imp-motherboard': {
+    icon: '🧠', title: 'Reparación de Motherboard / Tarjeta Lógica',
+    sub: 'Reparamos la placa lógica de tu impresora: el corazón del equipo.',
+    items: [
+      '🔍 Diagnóstico electrónico de la tarjeta lógica',
+      '⚡ Medición de voltajes y señales en placa',
+      '🔧 Reparación de componentes quemados o en corto',
+      '💾 Recuperación de firmware y datos de calibración',
+      '🧲 Revisión de electroimanes y drivers (Brother)',
+      '✅ Prueba de impresión completa post-reparación',
+    ]
+  },
+  'imp-software': {
+    icon: '💿', title: 'Reset de Contadores y Firmware',
+    sub: 'Reseteamos contadores de tinta y liberamos errores de firmware.',
+    items: [
+      '🔢 Reset de contadores de tinta (Epson/Brother)',
+      '💾 Actualización de firmware cuando aplica',
+      '🧹 Limpieza de datos corruptos de impresión',
+      '🔧 Reparación de errores virtuales de la impresora',
+      '📶 Reconfiguración de WiFi y red',
+      '✅ Impresora funcionando sin avisos de error',
+    ]
+  },
+  // TELEVISORAS
+  'tv-diagnostico': {
+    icon: '🔍', title: 'Diagnóstico de Televisor',
+    sub: 'Sabemos exactamente qué tiene tu TV antes de cobrar.',
+    items: [
+      '⚡ Revisión de fuente de poder',
+      '🖥️ Prueba de pantalla y retroiluminación',
+      '💡 Test de tira de LEDs',
+      '📡 Verificación de sintonizador y entradas',
+      '🔊 Prueba de audio y parlantes',
+      '📋 Cotización exacta del repuesto necesario',
+    ]
+  },
+  'tv-pantalla': {
+    icon: '🖥️', title: 'Cambio de Pantalla / Panel',
+    sub: 'Pantalla nueva para tu televisor — imagen nítida otra vez.',
+    items: [
+      '🔍 Verificación de compatibilidad del panel',
+      '🖥️ Panel LED / LCD / OLED según tu TV',
+      '🔧 Cambio profesional con calificación de imagen',
+      '🎨 Ajuste de colores y brillo',
+      '📐 Verificación de convergencia y geometría',
+      '✅ Garantía en el panel instalado',
+    ]
+  },
+  'tv-leds': {
+    icon: '💡', title: 'Cambio de Tira de LEDs',
+    sub: '¿Imagen oscura, parpadeos o líneas? Es la tira de LEDs.',
+    items: [
+      '💡 Diagnóstico de retroiluminación LED',
+      '🔧 Cambio de tira LED dañada (1 o 2 lados)',
+      '🌈 LEDs RGB para modelos que lo requieren',
+      '⚡ Prueba de brillo uniforme en toda la pantalla',
+      '🧽 Limpieza de difusores y lentes',
+      '✅ Pantalla brillando como el primer día',
+    ]
+  },
+  'tv-tarjeta': {
+    icon: '🧠', title: 'Revisión y Reparación de Tarjeta',
+    sub: 'Reparamos tarjetas madre, T-CON, fuentes y placas de señal.',
+    items: [
+      '🧠 Revisión de tarjeta principal (mainboard)',
+      '🔧 Reparación de T-CON y placa de señal',
+      '💾 Recuperación de firmware y software',
+      '⚡ Reparación de puertos HDMI, USB y audio',
+      '🔥 Soldadura de precisión de componentes SMD',
+      '✅ Prueba completa de todos los sistemas',
+    ]
+  },
+  'tv-fuente': {
+    icon: '⚡', title: 'Revisión de Fuente de Poder',
+    sub: 'Fuente reparada = TV encendiendo y estable.',
+    items: [
+      '🔍 Diagnóstico completo de la fuente',
+      '🔧 Reemplazo de capacitores y reguladores',
+      '⚡ Reparación de circuitos de encendido (standby)',
+      '🌡️ Verificación de voltajes de rieles',
+      '💨 Limpieza de la placa de fuente',
+      '✅ Prueba de estabilidad de energía',
+    ]
+  },
+  'tv-soldadura': {
+    icon: '🔥', title: 'Soldadura de Componentes (BGA)',
+    sub: 'Soldadura profesional de chips y componentes de precisión.',
+    items: [
+      '🔥 Soldadura BGA de precisión con estación especializada',
+      '🔧 Reballing de chips dañados',
+      '⚙️ Reemplazo de procesadores de video',
+      '💾 Recuperación de memoria flash',
+      '🔬 Microscopio para inspección de soldaduras',
+      '✅ Prueba exhaustiva post-soldadura',
+    ]
+  },
+  'tv-software': {
+    icon: '📡', title: 'Software, Firmware y Actualizaciones',
+    sub: 'Resolvemos problemas de software sin cambiar hardware.',
+    items: [
+      '💾 Restauración de firmware de fábrica',
+      '📡 Reconfiguración de canales y sintonizador',
+      '🔧 Solución de pantalla azul, sin señal, congelamientos',
+      '🧹 Eliminación de errores de software',
+      '⚙️ Actualización de sistema cuando aplica',
+      '✅ TV funcionando sin errores de software',
+    ]
+  },
 };
 
 // Modal open/close
@@ -660,8 +906,11 @@ const modalOverlay = document.getElementById('modalOverlay');
 const modalClose   = document.getElementById('modalClose');
 
 function openModal(svcKey) {
-  const data = SERVICE_DATA[svcKey];
-  if (!data) return;
+  const data = SERVICE_DATA[svcKey] || {
+    icon: '🔧', title: 'Servicio Fonsec System Tech',
+    sub: 'Este servicio incluye diagnóstico profesional, reparación especializada y garantía en el trabajo realizado.',
+    items: ['🔍 Diagnóstico detallado del equipo','🛠️ Reparación profesional','✅ Prueba de funcionamiento','📋 Garantía en el servicio'],
+  };
   document.getElementById('modalIcon').textContent  = data.icon;
   document.getElementById('modalTitle').textContent = data.title;
   document.getElementById('modalSub').textContent   = data.sub;
