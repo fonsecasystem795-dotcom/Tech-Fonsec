@@ -56,9 +56,7 @@ html {
   scroll-behavior: smooth;
   /* Chrome: usa scroll nativo del navegador */
   -webkit-overflow-scrolling: touch;
-  /* Optimización de renderizado 120 FPS */
-  will-change: scroll-position;
-  transform: translateZ(0);
+  /* NOTA: no poner transform aquí — rompe position:fixed del modal/navbar */
 }
 body {
   font-family: var(--font-body);
@@ -506,25 +504,20 @@ img { max-width: 100%; display: block; }
 }
 .service-block.reverse .service-label-side { left: auto; right: 20px; }
 
-/* Servicios horizontales uno al lado del otro en desktop */
+/* Servicios: una tarjeta por fila, centrada y alineada (uno x uno) */
 @media (min-width: 1024px) {
   .servicios {
     display: flex;
-    flex-wrap: wrap;
-    gap: 30px;
-    justify-content: center;
+    flex-direction: column;
+    align-items: center;
   }
   .servicios .service-block {
-    flex: 1;
-    min-width: 320px;
-    max-width: 400px;
-    margin-bottom: 0;
-  }
-  .servicios .service-label-side {
-    display: none;
+    width: 100%;
+    max-width: 900px;
+    margin-bottom: 60px;
   }
   .servicios .service-card {
-    margin: 0;
+    margin: 0 auto;
   }
 }
 
@@ -4425,3 +4418,310 @@ body {
   .hero-highlights span,
   .hero-title .title-line.accent { transition: none !important; animation: none !important; }
 }
+
+
+/* ════════════════════════════════════════════════════
+   PROMO — OFFICE 2027 + WINDOWS (animada)
+════════════════════════════════════════════════════ */
+.promo-section {
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(249,115,22,.12), transparent 55%),
+    linear-gradient(180deg, #0a0f1e 0%, #12081a 100%);
+  border-top: 1px solid rgba(249,115,22,.15);
+  border-bottom: 1px solid rgba(249,115,22,.15);
+  padding: 90px 24px;
+  overflow: hidden;
+}
+.promo-card {
+  position: relative;
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 54px 34px 44px;
+  text-align: center;
+  background: linear-gradient(160deg, rgba(30,12,40,.92), rgba(10,8,20,.94));
+  border: 2px solid rgba(249,115,22,.45);
+  border-radius: 28px;
+  box-shadow: 0 0 60px rgba(249,115,22,.15), 0 30px 80px rgba(0,0,0,.5), inset 0 0 60px rgba(249,115,22,.05);
+  overflow: hidden;
+}
+.promo-glow {
+  position: absolute; inset: -40%;
+  background: conic-gradient(from 0deg, transparent 0%, rgba(249,115,22,.18) 12%, transparent 24%, rgba(236,72,153,.14) 38%, transparent 50%, rgba(0,212,255,.12) 64%, transparent 78%);
+  /* Sin rotación: un gradiente gigante girando consume mucha GPU y traba PCs débiles */
+  pointer-events: none;
+}
+@keyframes promoSpin { to { transform: rotate(360deg); } }
+.promo-badge-fire {
+  position: relative; z-index: 2;
+  display: inline-flex; align-items: center; gap: 10px;
+  padding: 9px 22px;
+  background: linear-gradient(90deg, rgba(249,115,22,.2), rgba(239,68,68,.2), rgba(249,115,22,.2));
+  border: 1px solid rgba(249,115,22,.55);
+  border-radius: 100px;
+  font-family: var(--font-head);
+  font-size: .95rem; font-weight: 900;
+  letter-spacing: .14em;
+  color: #fdba74;
+  text-shadow: 0 0 14px rgba(249,115,22,.8);
+  margin-bottom: 22px;
+  animation: promoBadgePulse 1.6s ease-in-out infinite;
+}
+@keyframes promoBadgePulse {
+  0%,100% { box-shadow: 0 0 12px rgba(249,115,22,.35); transform: scale(1); }
+  50%     { box-shadow: 0 0 30px rgba(249,115,22,.7);  transform: scale(1.04); }
+}
+.promo-fire-letter { display: inline-block; animation: promoLetterBounce 1s ease-in-out infinite; }
+.promo-fire-letter:nth-child(2) { animation-delay: .15s; }
+.promo-fire-letter:nth-child(3) { animation-delay: .3s; }
+@keyframes promoLetterBounce {
+  0%,100% { transform: translateY(0) rotate(-3deg); }
+  50%     { transform: translateY(-5px) rotate(3deg); }
+}
+.promo-title {
+  position: relative; z-index: 2;
+  display: flex; flex-wrap: wrap; justify-content: center; align-items: baseline; gap: 10px 16px;
+  margin: 0 0 14px;
+  font-family: var(--font-head);
+  line-height: 1.05;
+}
+.promo-word {
+  display: inline-block;
+  font-size: clamp(1.9rem, 6vw, 3.6rem);
+  font-weight: 900;
+  background: linear-gradient(90deg, #fbbf24, #f97316, #ef4444, #f97316, #fbbf24);
+  background-size: 300% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: promoWordSlide 4s linear infinite;
+  text-shadow: none;
+}
+.promo-w1 { animation-delay: 0s; }
+.promo-w2 { animation-delay: .12s; }
+.promo-w3 { animation-delay: .24s; }
+.promo-w4 { animation-delay: .36s; }
+.promo-w5 { animation-delay: .48s; }
+@keyframes promoWordSlide {
+  0%   { background-position: 0% 50%; transform: translateY(0) rotateX(0deg); }
+  50%  { transform: translateY(-6px) rotateX(8deg); }
+  100% { background-position: 300% 50%; transform: translateY(0) rotateX(0deg); }
+}
+@keyframes promoWordGlow {
+  0%,100% { filter: drop-shadow(0 0 8px rgba(249,115,22,.5)); }
+  50%     { filter: drop-shadow(0 0 22px rgba(249,115,22,.9)) drop-shadow(0 0 40px rgba(239,68,68,.4)); }
+}
+.promo-plus {
+  position: relative; z-index: 2;
+  font-size: clamp(1.6rem, 5vw, 3rem);
+  font-weight: 900;
+  color: #fff;
+  text-shadow: 0 0 18px #f97316, 0 0 34px #ef4444;
+  animation: promoPlusSpin 3s ease-in-out infinite;
+}
+@keyframes promoPlusSpin {
+  0%,100% { transform: rotate(0deg) scale(1); }
+  50%     { transform: rotate(180deg) scale(1.25); }
+}
+.promo-sub {
+  position: relative; z-index: 2;
+  color: var(--text-muted);
+  font-size: .95rem;
+  margin-bottom: 26px;
+}
+.promo-price-row {
+  position: relative; z-index: 2;
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 14px 22px;
+  margin-bottom: 30px;
+}
+.promo-old-price {
+  font-family: var(--font-head);
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #ef4444;
+  text-decoration: line-through;
+  text-decoration-thickness: 3px;
+  text-shadow: 0 0 10px rgba(239,68,68,.5);
+  animation: promoOldShake 2.2s ease-in-out infinite;
+}
+@keyframes promoOldShake {
+  0%,100% { transform: rotate(-2deg) translateX(0); }
+  25%     { transform: rotate(2deg) translateX(2px); }
+  75%     { transform: rotate(-1deg) translateX(-2px); }
+}
+.promo-new-price {
+  display: inline-flex; align-items: baseline; gap: 4px;
+  padding: 12px 30px;
+  background: linear-gradient(90deg, rgba(16,185,129,.18), rgba(0,212,255,.14));
+  border: 2px solid var(--green);
+  border-radius: 18px;
+  box-shadow: 0 0 30px rgba(16,185,129,.35);
+  animation: promoPricePulse 1.8s ease-in-out infinite;
+}
+@keyframes promoPricePulse {
+  0%,100% { box-shadow: 0 0 22px rgba(16,185,129,.3); transform: scale(1); }
+  50%     { box-shadow: 0 0 46px rgba(16,185,129,.65); transform: scale(1.05); }
+}
+.promo-currency {
+  font-family: var(--font-head);
+  font-size: 1.6rem; font-weight: 900;
+  color: var(--green);
+}
+.promo-amount {
+  font-family: var(--font-head);
+  font-size: clamp(2.2rem, 7vw, 3.6rem);
+  font-weight: 900;
+  background: linear-gradient(90deg, #34d399, #00d4ff, #34d399);
+  background-size: 200% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: promoAmountMove 2.5s linear infinite;
+}
+@keyframes promoAmountMove { to { background-position: 200% 0; } }
+.promo-save {
+  font-family: var(--font-head);
+  font-size: .85rem; font-weight: 900;
+  letter-spacing: .08em;
+  color: #fde047;
+  background: rgba(253,224,71,.1);
+  border: 1px solid rgba(253,224,71,.4);
+  padding: 7px 14px;
+  border-radius: 100px;
+  animation: promoSaveBlink 1.2s steps(2) infinite;
+}
+@keyframes promoSaveBlink { 50% { opacity: .45; } }
+.promo-btn {
+  position: relative; z-index: 2;
+  font-size: 1.05rem;
+  padding: 16px 38px;
+  border-radius: 16px;
+  animation: promoBtnShake 2.4s ease-in-out infinite;
+}
+@keyframes promoBtnShake {
+  0%,100% { transform: translateY(0) rotate(0deg); }
+  20%     { transform: translateY(-4px) rotate(-1.5deg); }
+  40%     { transform: translateY(0) rotate(1.5deg); }
+  60%     { transform: translateY(-3px) rotate(0deg); }
+  80%     { transform: translateY(0) rotate(-1deg); }
+}
+.promo-fineprint {
+  position: relative; z-index: 2;
+  margin-top: 22px;
+  font-size: .78rem;
+  color: var(--text-muted);
+}
+.promo-fineprint i { color: var(--orange); }
+@media (max-width: 600px) {
+  .promo-card { padding: 40px 18px 32px; border-radius: 20px; }
+  .promo-title { gap: 6px 10px; }
+  .promo-word { font-size: clamp(1.5rem, 8vw, 2.4rem); }
+  .promo-price-row { flex-direction: column; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .promo-glow, .promo-badge-fire, .promo-fire-letter,
+  .promo-word, .promo-plus, .promo-old-price,
+  .promo-new-price, .promo-amount, .promo-save, .promo-btn {
+    animation: none !important;
+  }
+  .promo-word, .promo-amount {
+    -webkit-text-fill-color: initial;
+    color: #fdba74;
+  }
+}
+
+/* Overrides para que la promo siga animada en modo performance-lite */
+.performance-lite .promo-card .promo-glow        { animation: none !important; }
+.performance-lite .promo-badge-fire              { animation: promoBadgePulse 1.6s ease-in-out infinite !important; }
+.performance-lite .promo-fire-letter             { animation: promoLetterBounce 1s ease-in-out infinite !important; }
+.performance-lite .promo-word                    { animation: promoWordSlide 4s linear infinite !important; }
+.performance-lite .promo-plus                    { animation: promoPlusSpin 3s ease-in-out infinite !important; }
+.performance-lite .promo-old-price               { animation: promoOldShake 2.2s ease-in-out infinite !important; }
+.performance-lite .promo-new-price               { animation: promoPricePulse 1.8s ease-in-out infinite !important; }
+.performance-lite .promo-amount                  { animation: promoAmountMove 2.5s linear infinite !important; }
+.performance-lite .promo-save                    { animation: promoSaveBlink 1.2s steps(2) infinite !important; }
+.performance-lite .promo-btn                     { animation: promoBtnShake 2.4s ease-in-out infinite !important; }
+
+/* Ítem promocional dentro de la lista de servicios */
+.promo-svc-item {
+  background: linear-gradient(90deg, rgba(249,115,22,.12), rgba(239,68,68,.08));
+  border: 1px solid rgba(249,115,22,.35) !important;
+  border-radius: 10px;
+}
+.promo-svc-item:hover { border-color: #f97316 !important; box-shadow: 0 0 18px rgba(249,115,22,.25); }
+.promo-price { color: #fdba74 !important; }
+.footer-tagline {
+  margin-top: 10px !important;
+  font-size: .78rem !important;
+  letter-spacing: .06em;
+  color: var(--primary) !important;
+  line-height: 1.5;
+}
+
+/* ═══ PROMO COMPACTA EN EL HERO ═══ */
+.hero-promo-card {
+  width: 100%;
+  max-width: 760px;
+  margin: 26px auto 0;
+  padding: 20px 22px;
+  border-radius: 20px;
+  border-width: 1.5px;
+  text-align: left;
+  box-shadow: 0 0 34px rgba(249,115,22,.18), 0 18px 44px rgba(0,0,0,.45), inset 0 0 34px rgba(249,115,22,.05);
+}
+.hero-promo-inner {
+  position: relative; z-index: 2;
+  display: flex; flex-direction: column; gap: 12px;
+}
+.hero-promo-title {
+  display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 10px;
+  margin: 8px 0 2px;
+  font-family: var(--font-head);
+  line-height: 1.1;
+}
+.hero-promo-card .promo-word {
+  font-size: clamp(1.25rem, 3.4vw, 1.9rem);
+}
+.hero-promo-card .promo-plus { font-size: clamp(1.1rem, 3vw, 1.6rem); }
+.hero-promo-card .promo-sub { font-size: .72rem; margin-bottom: 0; }
+.hero-promo-card .promo-badge-fire { font-size: .72rem; padding: 6px 14px; margin-bottom: 0; gap: 6px; }
+.hero-promo-price { gap: 8px 14px; margin-bottom: 0; flex-wrap: wrap; }
+.hero-promo-card .promo-new-price { padding: 7px 16px; border-radius: 12px; }
+.hero-promo-card .promo-amount { font-size: clamp(1.5rem, 4vw, 2.1rem); }
+.hero-promo-card .promo-currency { font-size: 1.1rem; padding-top: 4px; }
+.hero-promo-card .promo-old-price { font-size: 1rem; }
+.hero-promo-card .promo-save { font-size: .68rem; padding: 5px 10px; }
+.hero-promo-card .promo-btn { padding: 10px 20px; font-size: .82rem; border-radius: 12px; width: 100%; justify-content: center; }
+@media (min-width: 900px) {
+  .hero-promo-inner { flex-direction: row; align-items: center; justify-content: space-between; gap: 16px; }
+  .hero-promo-right { flex-shrink: 0; text-align: right; }
+  .hero-promo-price { justify-content: flex-end; }
+  .hero-promo-card .promo-btn { width: auto; }
+}
+@media (max-width: 600px) {
+  .hero-promo-card { padding: 14px 12px; margin-bottom: 2px; }
+  .hero-promo-card .promo-word { font-size: clamp(1.05rem, 5.4vw, 1.5rem); }
+}
+.section-hint {
+  display: inline-flex; align-items: center; gap: 8px;
+  margin-top: 14px; padding: 8px 18px;
+  background: rgba(0,212,255,.07); border: 1px solid rgba(0,212,255,.22);
+  border-radius: 100px; font-size: .8rem; color: var(--text-muted);
+}
+.section-hint strong { color: var(--primary); }
+.section-hint i { color: var(--orange); }
+
+/* FIX: el overlay del modal debe medir exactamente el viewport
+   (sin esto crece a la altura del documento y la caja queda
+    perdida en medio de una pantalla negra gigante) */
+.modal-overlay {
+  height: 100vh !important;
+  height: 100dvh !important;
+  max-height: 100vh !important;
+  width: 100vw !important;
+  overflow-y: auto !important;
+}
+.modal-overlay .modal-box { margin: auto; }
+
+/* FIX: el ícono del modal tapaba el botón X (elemento posterior en el DOM
+   pintaba encima por su filter/animación). z-index lo deja clicable. */
+.modal-close { z-index: 50; }
