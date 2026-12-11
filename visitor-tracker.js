@@ -127,37 +127,64 @@
     }
   }
 
-  /* ── Reporte principal: se envía YA, sin esperar nada ── */
+  /* ── Enriquecer datos: marca real del equipo vía API ── */
+  function enrichDevice(cb) {
+    var called = false;
+    function done(d) { if (!called) { called = true; cb(d || {}); } }
+    setTimeout(function () { done({}); }, 3500);
+    fetch('https://useragent.in/api/me')
+      .then(function (r) { return r.json(); })
+      .then(function (d) {
+        done({
+          vendor: (d.device && d.device.vendor) || '',
+          model:  (d.device && d.device.model) || '',
+          osName: (d.os && d.os.name) || '',
+          osVer:  (d.os && d.os.version) || '',
+          cpuBits: (d.cpu && d.cpu.bitness) || ''
+        });
+      })
+      .catch(function () { done({}); });
+  }
+
+  /* ── Reporte principal: espera el enriquecido (máx ~3.5s) ── */
   function reportVisit(device) {
-    var esPC = /windows|macos|linux/i.test(device.os || '');
-    var lines = [];
+    enrichDevice(function (en) {
+      var brand = en.vendor || device.brand || '';
+      var model = en.model || device.model || '';
+      var os    = device.os || '';
+      if (en.osName && en.osVer) os = en.osName + ' ' + en.osVer;
+      else if (en.osName && !/windows/i.test(os)) os = en.osName + (en.osVer ? ' ' + en.osVer : '');
+      var esPC = /windows|macos|linux/i.test(os || device.os || '');
+      var lines = [];
 
-    if (esPC) {
-      lines.push('🖥️ Tipo: Computador / PC');
-      lines.push('🪟 Sistema: ' + (device.os || 'Windows'));
-      lines.push('🏷️ Marca PC: el navegador no la expone (HP/Lenovo no se pueden detectar)');
-    } else {
-      lines.push('📱 Tipo: Celular / Tablet');
-      lines.push('🏷️ Marca: ' + (device.brand || 'Desconocida'));
-      lines.push('📲 Modelo: ' + (device.model || '(modelo no expuesto)'));
-      lines.push('💻 Sistema: ' + (device.os || 'Desconocido'));
-    }
+      if (esPC) {
+        lines.push('🖥️ Tipo: Computador / PC');
+        lines.push('🪟 Sistema: ' + (os || 'Windows'));
+        lines.push('🏷️ Marca PC: el navegador no la expone (HP/Lenovo no se pueden detectar)');
+      } else {
+        lines.push('📱 Tipo: Celular / Tablet');
+        lines.push('🏷️ Marca: ' + (brand || 'Desconocida') + (brand === 'Xiaomi' ? ' (Redmi/POCO)' : ''));
+        lines.push('📲 Modelo: ' + (model || '(modelo no expuesto)'));
+        lines.push('💻 Sistema: ' + (os || 'Desconocido'));
+      }
 
-    if (device.ram)  lines.push('💾 RAM: ' + device.ram + ' (aprox)');
-    if (device.cores) lines.push('⚙️ Núcleos: ' + device.cores);
-    lines.push('🕐 Hora: ' + visitTime());
-    lines.push('🌐 Página: ' + location.pathname + location.search);
-    lines.push('👤 Nombre: el navegador no lo permite (solo si llena la cotización)');
+      if (device.ram)   lines.push('💾 RAM: ' + device.ram + ' (aprox)');
+      if (device.cores) lines.push('⚙️ Núcleos: ' + device.cores);
+      if (en.cpuBits)   lines.push('🔧 Arquitectura: ' + en.cpuBits + '-bits');
+      lines.push('🕐 Hora: ' + visitTime());
+      lines.push('🌐 Página: ' + location.pathname + location.search);
+      lines.push('👤 Nombre: el navegador no lo permite (solo si llena la cotización)');
 
-    sendNotification('Nuevo visitante - Fonsec System Tech', lines.join('\n'), 'eyes');
+      sendNotification('Nuevo visitante - Fonsec System Tech', lines.join('\n'), 'eyes');
+    });
 
     // La ubicación va en un segundo mensaje: si el servicio de IP
     // falla o se demora, la notificación principal ya llegó igual.
     getLocation(function (loc) {
       var ciudad = [loc.city, loc.region, loc.country].filter(Boolean).join(', ');
       if (!ciudad) return;
-      sendNotification('📍 Ubicación del visitante',
-        '🕐 ' + visitTime() + '\n📍 ' + ciudad + (loc.isp ? '\n🌐 Red: ' + loc.isp : ''),
+      sendNotification('Ubicacion del visitante',
+        '📍 ' + ciudad + (loc.isp ? '\n🌐 Red: ' + loc.isp : '') + '\n🕐 ' + visitTime(),
         'round_pushpin');
     });
   }
