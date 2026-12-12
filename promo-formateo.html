@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>🔥 Formateo y Optimización — Solo $75.000 | Fonsec System Tech</title>
+<meta name="description" content="Formateo y optimización completa de tu PC: Windows instalado, drivers, Office, limpieza profunda y máximo rendimiento. Antes $99.999 — Ahora $75.000. Fonsec System Tech."/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;900&family=Exo+2:wght@300;400;600;700&display=swap" rel="stylesheet"/>
+<style>
+  :root{
+    --cyan:#00d4ff; --purple:#a855f7; --green:#10b981; --orange:#f97316;
+    --red:#ef4444; --yellow:#fde047; --bg:#050816; --card:#0d1630;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:'Exo 2',sans-serif; background:var(--bg); color:#e2e8f0;
+    min-height:100vh; overflow-x:hidden; position:relative;
+  }
+  /* fondo tech */
+  body::before{
+    content:''; position:fixed; inset:0; z-index:0; pointer-events:none;
+    background:
+      radial-gradient(ellipse at 20% 10%, rgba(0,212,255,.12), transparent 50%),
+      radial-gradient(ellipse at 80% 90%, rgba(249,115,22,.1), transparent 50%),
+      radial-gradient(ellipse at 50% 50%, rgba(124,58,237,.07), transparent 60%);
+  }
+  .grid-bg{
+    position:fixed; inset:0; z-index:0; pointer-events:none; opacity:.25;
+    background-image:linear-gradient(rgba(0,212,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(0,212,255,.05) 1px,transparent 1px);
+    background-size:44px 44px;
+    animation:gridMove 14s linear infinite;
+  }
+  @keyframes gridMove{to{background-position:44px 44px}}
+
+  /* partículas flotantes */
+  .particle{position:fixed; z-index:1; pointer-events:none; border-radius:50%;
+    background:var(--cyan); opacity:.35; animation:floatUp linear infinite;}
+  @keyframes floatUp{
+    0%{transform:translateY(105vh) scale(.6);opacity:0}
+    10%{opacity:.5}
+    90%{opacity:.4}
+    100%{transform:translateY(-10vh) scale(1.1);opacity:0}
+  }
+
+  .wrap{position:relative; z-index:2; max-width:860px; margin:0 auto; padding:26px 18px 60px; text-align:center}
+
+  /* ── HEADER ── */
+  .brand{display:flex; align-items:center; justify-content:center; gap:12px; margin-bottom:8px}
+  .brand img{width:56px;height:56px;border-radius:14px;object-fit:cover;border:2px solid rgba(0,212,255,.4);box-shadow:0 0 18px rgba(0,212,255,.35)}
+  .brand h1{font-family:'Orbitron'; font-size:clamp(1.1rem,4vw,1.5rem); color:#fff; letter-spacing:.06em}
+  .brand small{display:block; font-family:'Exo 2'; font-weight:400; font-size:.72rem; color:var(--cyan); letter-spacing:.28em; text-transform:uppercase}
+  .tagline{font-size:.8rem; color:#94a3b8; letter-spacing:.22em; text-transform:uppercase; margin-bottom:26px}
+
+  /* ── BADGE OFERTA ── */
+  .offer-badge{
+    display:inline-flex; align-items:center; gap:10px;
+    padding:10px 24px; border-radius:100px; margin-bottom:18px;
+    background:linear-gradient(90deg,rgba(249,115,22,.2),rgba(239,68,68,.2),rgba(249,115,22,.2));
+    border:1.5px solid var(--orange);
+    font-family:'Orbitron'; font-weight:900; font-size:.95rem; letter-spacing:.12em; color:#fdba74;
+    text-shadow:0 0 14px rgba(249,115,22,.8);
+    animation:badgePulse 1.5s ease-in-out infinite;
+  }
+  @keyframes badgePulse{
+    0%,100%{box-shadow:0 0 14px rgba(249,115,22,.35);transform:scale(1)}
+    50%{box-shadow:0 0 34px rgba(249,115,22,.7);transform:scale(1.045)}
+  }
+  .fire{display:inline-block; animation:fireWobble 1s ease-in-out infinite; font-size:1.3em}
+  .fire:nth-child(3){animation-delay:.3s}
+  @keyframes fireWobble{
+    0%,100%{transform:translateY(0) rotate(-6deg) scale(1)}
+    50%{transform:translateY(-6px) rotate(6deg) scale(1.15)}
+  }
+
+  /* ── TÍTULO ── */
+  .promo-title{
+    font-family:'Orbitron'; font-weight:900; line-height:1.05; margin-bottom:10px;
+    font-size:clamp(2.1rem,9vw,4rem); letter-spacing:.02em;
+  }
+  .promo-title .w{
+    display:inline-block;
+    background:linear-gradient(90deg,#fbbf24,#f97316,#ef4444,#f97316,#fbbf24);
+    background-size:300% 100%;
+    -webkit-background-clip:text; background-clip:text; color:transparent;
+    animation:wordSlide 4.5s linear infinite, wordFloat 3s ease-in-out infinite;
+  }
+  .promo-title .w:nth-child(2){animation-delay:.18s}
+  .promo-title .w:nth-child(3){animation-delay:.36s}
+  .promo-title .w:nth-child(4){animation-delay:.54s}
+  .promo-title .w:nth-child(5){animation-delay:.72s}
+  @keyframes wordSlide{to{background-position:300% 50%}}
+  @keyframes wordFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+  .promo-sub{color:#cbd5e1; font-size:clamp(.95rem,3vw,1.15rem); margin-bottom:30px; max-width:560px; margin-left:auto; margin-right:auto; line-height:1.6}
+  .promo-sub strong{color:var(--yellow)}
+
+  /* ── PRECIOS ── */
+  .price-box{
+    position:relative; display:inline-block; padding:30px 46px; margin-bottom:34px;
+    background:linear-gradient(160deg,rgba(30,12,40,.9),rgba(10,8,20,.95));
+    border:2px solid var(--green); border-radius:24px;
+    box-shadow:0 0 40px rgba(16,185,129,.3),0 24px 60px rgba(0,0,0,.5),inset 0 0 40px rgba(16,185,129,.06);
+    animation:priceGlow 2s ease-in-out infinite;
+  }
+  @keyframes priceGlow{
+    0%,100%{box-shadow:0 0 26px rgba(16,185,129,.28),0 24px 60px rgba(0,0,0,.5)}
+    50%{box-shadow:0 0 54px rgba(16,185,129,.6),0 24px 60px rgba(0,0,0,.5)}
+  }
+  .old-price{
+    display:block; font-family:'Orbitron'; font-weight:700; font-size:1.4rem; color:var(--red);
+    text-decoration:line-through; text-decoration-thickness:4px; margin-bottom:6px;
+    animation:oldShake 2.4s ease-in-out infinite;
+  }
+  @keyframes oldShake{0%,100%{transform:rotate(-2deg)}25%{transform:rotate(2deg) translateX(3px)}75%{transform:rotate(-1deg) translateX(-3px)}}
+  .now-label{font-size:.75rem; letter-spacing:.3em; color:var(--green); font-weight:700; text-transform:uppercase; display:block; margin-bottom:2px}
+  .new-price{
+    font-family:'Orbitron'; font-weight:900; font-size:clamp(3rem,12vw,5rem); line-height:1;
+    background:linear-gradient(90deg,#34d399,#00d4ff,#34d399); background-size:200% 100%;
+    -webkit-background-clip:text; background-clip:text; color:transparent;
+    animation:priceMove 2.8s linear infinite, pricePop 3s ease-in-out infinite;
+  }
+  @keyframes priceMove{to{background-position:200% 0}}
+  @keyframes pricePop{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}
+  .save-tag{
+    display:inline-block; margin-top:12px; padding:6px 16px; border-radius:100px;
+    background:rgba(253,224,71,.12); border:1px solid rgba(253,224,71,.5); color:var(--yellow);
+    font-family:'Orbitron'; font-weight:700; font-size:.8rem; letter-spacing:.08em;
+    animation:saveBlink 1.1s steps(2) infinite;
+  }
+  @keyframes saveBlink{50%{opacity:.4}}
+
+  /* ── QUÉ INCLUYE ── */
+  .includes{
+    background:var(--card); border:1px solid rgba(255,255,255,.08); border-radius:20px;
+    padding:26px 24px; margin-bottom:34px; text-align:left;
+    box-shadow:0 18px 50px rgba(0,0,0,.35);
+  }
+  .includes h2{
+    font-family:'Orbitron'; text-align:center; font-size:1.05rem; color:#fff; margin-bottom:18px; letter-spacing:.1em;
+  }
+  .includes h2 span{color:var(--cyan)}
+  .inc-list{list-style:none; display:grid; grid-template-columns:1fr; gap:10px}
+  @media(min-width:640px){.inc-list{grid-template-columns:1fr 1fr; column-gap:26px}}
+  .inc-list li{
+    display:flex; align-items:flex-start; gap:10px; font-size:.9rem; color:#cbd5e1; line-height:1.45;
+    padding:8px 10px; border-radius:10px; transition:background .2s;
+  }
+  .inc-list li:hover{background:rgba(0,212,255,.07)}
+  .inc-list li::before{content:'✅'; flex-shrink:0}
+
+  .goal{
+    border-left:3px solid var(--orange); background:rgba(249,115,22,.07);
+    border-radius:0 14px 14px 0; padding:16px 20px; margin-bottom:34px; text-align:left;
+    font-size:.9rem; color:#fdba74; line-height:1.6;
+  }
+  .goal b{color:#fff}
+
+  /* ── CTA WHATSAPP ── */
+  .wa-btn{
+    display:inline-flex; align-items:center; justify-content:center; gap:12px;
+    padding:18px 44px; border-radius:16px; text-decoration:none;
+    background:linear-gradient(135deg,#25d366,#128c7e); color:#fff;
+    font-family:'Orbitron'; font-weight:900; font-size:1.05rem; letter-spacing:.04em;
+    box-shadow:0 0 30px rgba(37,211,102,.4),0 14px 34px rgba(0,0,0,.4);
+    animation:waPulse 1.8s ease-in-out infinite, waShake 3.5s ease-in-out infinite;
+    transition:transform .2s;
+  }
+  .wa-btn:hover{transform:translateY(-3px) scale(1.03)}
+  .wa-btn i{font-size:1.4rem}
+  @keyframes waPulse{0%,100%{box-shadow:0 0 24px rgba(37,211,102,.35),0 14px 34px rgba(0,0,0,.4)}50%{box-shadow:0 0 52px rgba(37,211,102,.65),0 14px 34px rgba(0,0,0,.4)}}
+  @keyframes waShake{0%,100%{transform:rotate(0)}20%{transform:rotate(-1.2deg)}40%{transform:rotate(1.2deg)}60%{transform:rotate(-.8deg)}80%{transform:rotate(.8deg)}}
+
+  .urgency{margin-top:18px; font-size:.8rem; color:#f87171; font-weight:600; animation:saveBlink 1.4s steps(2) infinite}
+  .footer{margin-top:44px; font-size:.78rem; color:#64748b; line-height:1.7}
+  .footer b{color:var(--cyan)}
+
+  @media(max-width:480px){
+    .price-box{padding:22px 24px}
+    .includes{padding:20px 16px}
+  }
+  @media(prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation:none!important;transition:none!important}
+    .promo-title .w{-webkit-text-fill-color:#fdba74;color:#fdba74}
+    .new-price{-webkit-text-fill-color:#34d399;color:#34d399}
+  }
+</style>
+</head>
+<body>
+<div class="grid-bg"></div>
+<div id="particles"></div>
+
+<div class="wrap">
+  <!-- BRAND -->
+  <div class="brand">
+    <img src="images/Logo -  Presentacion.jpeg" alt="Fonsec System Tech" onerror="this.style.display='none'"/>
+    <div>
+      <h1>FONSEC TECH</h1>
+      <small>Servicio Técnico Profesional</small>
+    </div>
+  </div>
+  <p class="tagline">Soledad · Electrónica en general</p>
+
+  <!-- OFERTA -->
+  <div class="offer-badge">
+    <span class="fire">🔥</span> ¡PROMOCIÓN ESPECIAL! <span class="fire">🔥</span>
+  </div>
+
+  <h2 class="promo-title">
+    <span class="w">FORMATEO</span>
+    <span class="w">Y</span>
+    <span class="w">OPTIMIZACIÓN</span>
+    <span class="w">COMPLETA</span>
+  </h2>
+
+  <p class="promo-sub">
+    <strong>💻 Tu PC como nuevo:</strong> Windows instalado, drivers, Office,
+    limpieza profunda y <strong>máximo rendimiento</strong> para que vuele.
+  </p>
+
+  <!-- PRECIOS -->
+  <div class="price-box">
+    <span class="old-price">Antes: $99.999</span>
+    <span class="now-label">Ahora solo</span>
+    <span class="new-price">$75.000</span>
+    <span class="save-tag">¡AHORRA $24.999!</span>
+  </div>
+
+  <!-- QUÉ INCLUYE -->
+  <div class="includes">
+    <h2>📋 ¿QUÉ INCLUYE EL <span>SERVICIO?</span></h2>
+    <ul class="inc-list">
+      <li>Instalación de Windows y activación legal.</li>
+      <li>Instalación de drivers correspondientes.</li>
+      <li>Instalación de Office (si cuenta con licencia).</li>
+      <li>Navegadores y programas básicos.</li>
+      <li>Optimización del inicio de Windows y servicios.</li>
+      <li>Limpieza de archivos temporales y basura del sistema.</li>
+      <li>Actualizaciones de Windows.</li>
+      <li>Pruebas de rendimiento y funcionamiento.</li>
+      <li>Respaldo de archivos personales (previo acuerdo).</li>
+      <li>Optimización del consumo de memoria RAM.</li>
+      <li>Ajuste del sistema para un uso eficiente del procesador.</li>
+      <li>Eliminación de programas innecesarios que consumen recursos.</li>
+      <li>Configuración para mejorar velocidad, estabilidad y fluidez.</li>
+    </ul>
+  </div>
+
+  <div class="goal">
+    🚀 <b>OBJETIVO:</b> entregar un equipo limpio, optimizado, estable y con el mejor
+    rendimiento posible según sus componentes de hardware.
+  </div>
+
+  <!-- CTA -->
+  <a class="wa-btn" href="https://wa.me/573043469821?text=Hola%20Fonsec%20Vi%20la%20promo%20de%20Formateo%20y%20Optimizaci%C3%B3n%20a%20%2475.000%20y%20quiero%20aprovecharla"
+     target="_blank" rel="noopener">
+    <i>💬</i> ¡APROVECHA AHORA POR WHATSAPP!
+  </a>
+  <p class="urgency">🔥 Promoción por tiempo limitado — se acaba cuando se acabe 🔥</p>
+
+  <p class="footer">
+    <b>FONSEC TECH</b> — Tecnología, calidad y servicio técnico profesional.<br/>
+    📲 ¡Dale una segunda vida a tu computador!<br/>
+    📍 Soledad · WhatsApp +57 304 346 9821
+  </p>
+</div>
+
+<script>
+// Partículas flotantes (cantidad baja para no trabar el celular)
+(function(){
+  var wrap = document.getElementById('particles');
+  var colors = ['#00d4ff','#a855f7','#f97316','#10b981'];
+  for (var i = 0; i < 14; i++) {
+    var p = document.createElement('div');
+    p.className = 'particle';
+    var size = 3 + Math.random() * 6;
+    p.style.width = size + 'px';
+    p.style.height = size + 'px';
+    p.style.left = Math.random() * 100 + 'vw';
+    p.style.background = colors[i % colors.length];
+    p.style.animationDuration = (14 + Math.random() * 18) + 's';
+    p.style.animationDelay = (-Math.random() * 20) + 's';
+    wrap.appendChild(p);
+  }
+})();
+</script>
+</body>
+</html>
