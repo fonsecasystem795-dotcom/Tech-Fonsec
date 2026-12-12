@@ -190,6 +190,98 @@ function renderSavedReviews() {
 }
 renderSavedReviews();
 
+// ── RESEÑAS BARAJADAS ────────────────────────────────
+// Pool grande de reseñas: cada carga muestra un grupo distinto al azar
+// y no repite las que el visitante ya vio (se guarda en localStorage).
+const REVIEW_POOL = [
+  {s:'★★★★★', t:'"Llevé la impresora de la oficina que no imprimía y marcaba error de cabezal. Fonsec diagnosticó que los inyectores estaban tapados, los destapó con ultrasonido y quedó funcionando perfecto. Ya llevo varios meses imprimiendo sin ninguna falla."', a:'👨‍💼', n:'Mauricio Castaño', v:'🖨️ Impresora Epson'},
+  {s:'★★★★★', t:'"La pantalla de mi televisor se veía rojiza de un lado. Pensé que había que cambiarla completa, pero Fonsec identificó que era la tira de LEDs y la reemplazó por una fracción del precio de una nueva. Quedó excelente."', a:'👩‍🦳', n:'Rosa del Carmen', v:'📺 Televisor'},
+  {s:'★★★★★', t:'"El cargador de mi celular dejó de funcionar. Fonsec revisó el equipo y determinó que el problema era el puerto de carga, no la placa como yo pensaba. Lo reparó el mismo día y me explicó cómo cuidarlo para que no vuelva a fallar."', a:'👩', n:'Daniela Orozco', v:'📱 Celular Samsung'},
+  {s:'★★★★☆', t:'"Fonsec reparó mi Xbox que no encendía; el problema era la fuente de poder. El trabajo quedó bien y tiene garantía, aunque tuve que esperar un día porque había otros equipos en revisión. El precio fue justo."', a:'🎮', n:'Kevin Restrepo', v:'🎮 Xbox'},
+  {s:'★★★★★', t:'"Le hice formateo completo a mi PC con Fonsec. Me instaló Windows, los drivers, Office y eliminó todos los programas innecesarios. Ahora el equipo enciende en segundos y funciona mucho más rápido."', a:'👨‍💻', n:'Fabián Giraldo', v:'🖥️ Formateo PC'},
+  {s:'★★★★★', t:'"Llevé mi laptop a revisión porque se apagaba con frecuencia. Resultó que el disipador estaba dañado. Fonsec lo reemplazó, aplicó pasta térmica nueva y me la devolvió trabajando en temperaturas normales. Trabajo muy profesional."', a:'🧔', n:'Héctor Valderrama', v:'💻 Laptop HP'},
+  {s:'★★★★★', t:'"Mi iPhone se apagaba solo con el 30% de batería. Fonsec diagnosticó que la batería estaba degradada, me instaló una nueva y ahora dura todo el día completo. El precio fue mejor que en el centro."', a:'👩‍💻', n:'Paola Benítez', v:'📱 iPhone'},
+  {s:'★★★★½', t:'"Compré el paquete de Office para mi negocio con Fonsec. Me lo activó el mismo día y me enseñó lo básico de Excel. La atención fue buena, aunque el local estaba algo lleno en ese momento."', a:'👩‍💼', n:'Sandra Quintero', v:'💻 Office 2027'},
+  {s:'★★★★★', t:'"Mi impresora Brother imprimía líneas negras por todas partes. Fonsec le hizo mantenimiento general, limpieza de rodillos y calibración de cabezales. Quedó como nueva y además me enseñó a mantenerla."', a:'👩‍🦳', n:'Elena Bustos', v:'🖨️ Impresora Brother'},
+  {s:'★★★★★', t:'"Mi PlayStation 4 no leía discos. Fonsec identificó que la unidad láser estaba dañada, la reparó y ahora funciona sin problemas. Me dio confianza que me mostrara el proceso en video."', a:'🎮', n:'Camilo Zuluaga', v:'🎮 PlayStation'},
+  {s:'★★★★★', t:'"El monitor de mi hijo mostraba una línea vertical. Fonsec revisó el equipo y, en lugar de cobrar un cambio de pantalla costoso, verificó primero el cable: era eso. Me ahorró una diferencia importante."', a:'👨‍👦', n:'Orlando Peñaloza', v:'🖥️ Monitor'},
+  {s:'★★★★☆', t:'"Mi celular sufrió una falla después de mojarse con la lluvia. Fonsec hizo limpieza de placa, cambió el conector de batería y el equipo volvió a funcionar. Recomiendo protegerlo mejor de ahora en adelante."', a:'👩', n:'Tatiana Rojas', v:'📱 Celular'},
+  {s:'★★★★★', t:'"Tengo una papelería con dos impresoras Epson que fallaban cada semana. Les hice el mantenimiento preventivo con Fonsec y desde entonces no he tenido ni una falla. Vale cada peso invertido."', a:'👨‍💼', n:'Rubén Dávila', v:'🖨️ Impresoras Epson'},
+  {s:'★★★★★', t:'"Mi notebook Acer estaba muy lenta. Fonsec le hizo limpieza profunda, le instaló un SSD nuevo y la formateó. Ahora abre los programas al instante. Se nota muchísimo la diferencia."', a:'👩‍🦰', n:'Leidy Cárdenas', v:'💻 Laptop Acer'},
+  {s:'★★★★★', t:'"El televisor de la sala tenía el audio desincronizado y la imagen se congelaba. Fonsec determinó que era un problema en la tarjeta principal y lo reparó. Quedó funcionando correctamente por un precio justo."', a:'👨', n:'Eduardo Salazar', v:'📺 Televisor LG'},
+  {s:'★★★★☆', t:'"Llevé mi Motorola que no cargaba. Era el circuito de carga. Fonsec lo reparó bien, aunque la entrega me demoró un día más de lo estimado inicialmente. El trabajo quedó bien hecho."', a:'👩', n:'Marisol Cano', v:'📱 Motorola'},
+  {s:'★★★★★', t:'"Hice formateo con Fonsec y me activó Windows legal. Todo el proceso fue claro, me explicó cada paso y el equipo quedó funcionando muy rápido. Ya no se traba como antes."', a:'🧑‍💻', n:'Andrés Felipe Ruiz', v:'🖥️ Formateo'},
+  {s:'★★★★★', t:'"El puerto HDMI de mi Nintendo Switch se dañó y pensaba en comprar otra consola. Fonsec la soldó y quedó funcionando como nueva. Me mostró todo el proceso en video. Trabajo serio y honesto."', a:'👩', n:'Valeria Ospina', v:'🎮 Nintendo Switch'},
+  {s:'★★★★★', t:'"El cargador y el micrófono de mi Redmi dejaron de funcionar. Fonsec revisó el equipo y encontró que era el flex del micrófono. Lo reemplazó y todo volvió a funcionar correctamente."', a:'👨', n:'Jorge Iván Mena', v:'📱 Redmi'},
+  {s:'★★★★★', t:'"Mi PC gamer se apagaba solo mientras jugaba. Era el cooler dañado y la pasta térmica reseca. Fonsec lo limpió, cambió el cooler y ahora aguanta sesiones largas sin sobrecalentarse."', a:'🎮', n:'Sebastián Forero', v:'🖥️ PC Gamer'},
+  {s:'★★★★½', t:'"Fonsec cambió la pantalla de mi Huawei y de paso revisó la batería, que ya no duraba. El trabajo fue bueno y el precio razonable. Solo tuve que esperar un momento porque había otros clientes."', a:'👩‍🦰', n:'Natalia Pineda', v:'📱 Huawei'},
+  {s:'★★★★★', t:'"Llevé una impresora que ni siquiera encendía. Resultó que el problema era la tarjeta madre. Fonsec la revisó y la reparó. Nadie más me había podido ayudar con ese equipo."', a:'👩', n:'Claudia Amarís', v:'🖨️ Impresora'},
+  {s:'★★★★★', t:'"Mi televisor TCL no daba imagen pero sí sonido. Era la retroiluminación; Fonsec cambió los LEDs y la imagen quedó espectacular. Pagó una fracción de lo que cuesta uno nuevo."', a:'👨‍🦳', n:'Ramiro Velásquez', v:'📺 TV TCL'},
+  {s:'★★★★★', t:'"Hice diagnóstico a mi laptop porque se apagaba constantemente. Fonsec me explicó que el sensor de temperatura estaba dañado y que el resto del equipo estaba bien. No me vendió piezas innecesarias."', a:'🧔', n:'Wilson Tuirán', v:'💻 Laptop'},
+  {s:'★★★★☆', t:'"Mi PlayStation 5 no encendía. Fonsec revisó el equipo y encontró que era la fuente de poder. La reparó y me dio garantía. Tuve que volver un segundo día porque la pieza había que solicitarla."', a:'🎮', n:'David Cardona', v:'🎮 PlayStation 5'},
+  {s:'★★★★★', t:'"Compré la licencia de Office para el computador de mi hija. Fonsec me la activó rápido y me ayudó a instalar todo. El servicio fue ágil, claro y sin complicaciones."', a:'👩', n:'Milena Atehortúa', v:'💻 Office 2027'},
+  {s:'★★★★★', t:'"Mi celular se apagaba y recalentaba con facilidad. Fonsec le hizo una limpieza general y encontró el procesador lleno de polvo. Después de la limpieza el equipo volvió a funcionar con normalidad."', a:'👦', n:'Nicolás Rendón', v:'📱 Celular'},
+  {s:'★★★★★', t:'"Llevé mi PC que estaba lleno de virus y funcionaba muy lento. Fonsec lo formateó, le instaló un SSD y dejó todo optimizado. Ahora el equipo responde mucho mejor."', a:'👩‍🦱', n:'Angélica Pardo', v:'🖥️ PC'},
+  {s:'★★★★★', t:'"El teclado de mi laptop tenía teclas pegadas y no respondía bien. Fonsec lo desarmó, lo limpió a fondo y quedó funcionando perfecto. Me sorprendió el nivel de detalle del trabajo."', a:'👨‍💻', n:'Óscar Darío Londoño', v:'💻 Laptop Dell'},
+  {s:'★★★★☆', t:'"Mi impresora marcaba un error genérico sin explicación clara. Resultó ser el firmware; Fonsec lo actualizó y el problema se resolvió. Todo bien, aunque el diagnóstico tardó porque era un caso poco común."', a:'👨‍💼', n:'Eduardo Ramírez', v:'🖨️ Impresora Epson'},
+  {s:'★★★★★', t:'"Mi televisor Hisense se quedaba en pantalla negra. Era la tarjeta principal; Fonsec la revisó y la reparó sin necesidad de cambiarla completa. Me ahorró una reparación mucho más costosa."', a:'👩', n:'Mónica del Socorro', v:'📺 TV Hisense'},
+  {s:'★★★★★', t:'"Fonsec me cambió la pantalla de mi Xiaomi y de paso revisó la batería, que ya no duraba. El equipo quedó funcionando correctamente y con garantía. La atención por WhatsApp fue muy rápida."', a:'👩', n:'Katherine Montoya', v:'📱 Xiaomi'},
+  {s:'★★★★★', t:'"Llevé mi notebook Toshiba que no encendía. El problema era la tarjeta madre; Fonsec la reparó y el equipo volvió a funcionar. Pensé que era pérdida total, pero me lo salvaron."', a:'🧔‍♂️', n:'Alvaro Peña', v:'💻 Laptop Toshiba'},
+  {s:'★★★★★', t:'"Se dañó un lado de mi audífono. Fonsec lo abrió, soldó la conexión y quedó funcionando otra vez. Me cobraron menos de lo que costaban unos nuevos. Servicio muy bueno."', a:'👩', n:'Ingrid Castellanos', v:'🎧 Audífonos'},
+  {s:'★★★★☆', t:'"Mi PC tenía el sistema operativo dañado. Fonsec lo formateó e instaló todo de nuevo. El resultado fue muy bueno, aunque tuve que esperar un par de días porque el caso era más complejo. Valió la pena."', a:'🧑‍💻', n:'Johnatan Ceballos', v:'🖥️ PC'},
+  {s:'★★★★★', t:'"Mi Motorola se apagaba con facilidad. Fonsec revisó el equipo, encontró un problema de batería y le instaló una nueva. El trabajo fue rápido y el precio justo."', a:'👨', n:'Jaime Andrés Ossa', v:'📱 Motorola'},
+  {s:'★★★★★', t:'"La impresora de mi papelería no tomaba el papel. Era el rodillo de agarre; Fonsec lo reemplazó y quedó funcionando perfecto. Me explicó claramente cuál era el problema."', a:'👩‍💼', n:'Doris Molina', v:'🖨️ Impresora'},
+  {s:'★★★★★', t:'"Mi laptop gamer se sobrecalentaba mucho. Fonsec le hizo mantenimiento completo: cambio de pasta térmica y limpieza de ventiladores. Ahora soporta sesiones largas de juego sin problema."', a:'🎮', n:'Fabián Cano', v:'💻 Laptop Gamer'},
+  {s:'★★★★★', t:'"El televisor de mi mamá no tenía sonido. Era un problema en la tarjeta de audio; Fonsec lo reparó y ahora funciona correctamente. Me explicó todo el proceso por WhatsApp antes de llevarlo."', a:'👩', n:'Luisa Fernanda Arias', v:'📺 Televisor'},
+  {s:'★★★★☆', t:'"La pantalla táctil de mi celular respondía de forma irregular. Fonsec cambió el digitalizador y el equipo quedó bien. Todo correcto, solo que la pieza tuvo que pedirse y demoró un día."', a:'👩‍🦰', n:'Yenifer Colorado', v:'📱 Celular'},
+  {s:'★★★★★', t:'"Compré las licencias de Windows y Office juntas con Fonsec. Me las activó el mismo día e instaló todo en el PC nuevo. El servicio fue completo y rápido."', a:'👨‍💻', n:'Ómar Pinedo', v:'💻 Windows + Office'},
+  {s:'★★★★★', t:'"El PC de mi oficina tenía virus y funcionaba muy lento. Fonsec lo formateó, instaló un antivirus adecuado y dejó el sistema estable. Ahora el trabajo de la oficina fluye sin interrupciones."', a:'👩‍💼', n:'Carolina Vélez', v:'🖥️ PC Oficina'},
+  {s:'★★★★★', t:'"Llevé mi iPad porque el puerto de carga estaba dañado. Fonsec lo reparó y quedó funcionando correctamente. Me sorprendió que supiera trabajar con tablets, no solo con celulares."', a:'👩', n:'Paula Restrepo', v:'📱 iPad'},
+  {s:'★★★★½', t:'"Mi Xbox One se reiniciaba sola. Fonsec le hizo mantenimiento completo y encontró que el ventilador estaba dañado. Lo reemplazó y el equipo quedó estable. Buena atención en general."', a:'🎮', n:'Andrés Camilo Zuluaga', v:'🎮 Xbox One'},
+  {s:'★★★★★', t:'"Mi impresora no detectaba la red WiFi. Fonsec hizo el reset de red y la configuración desde cero. Ahora imprime directo desde el celular sin problema. Me ahorró comprar otra."', a:'👨', n:'Wilson García', v:'🖨️ Impresora'},
+  {s:'★★★★★', t:'"La batería de mi notebook HP duraba solo veinte minutos. Fonsec le instaló una batería nueva y optimizó el sistema. Ahora dura toda la jornada de trabajo."', a:'👩‍💻', n:'Marcela Quintero', v:'💻 Laptop HP'},
+  {s:'★★★★★', t:'"Llevé un televisor que parpadeaba la imagen. Era la fuente de poder; Fonsec la reparó y quedó funcionando bien. El costo de la reparación fue mucho menor que comprar uno nuevo."', a:'👨‍🦳', n:'Arturo Domínguez', v:'📺 Televisor'},
+  {s:'★★★★★', t:'"Hice mantenimiento a mi PC gamer con Fonsec antes de empezar el año. Limpieza profunda, pasta térmica nueva y optimización del sistema. Ahora corre los juegos nuevos sin problemas."', a:'🎮', n:'Juan Esteban Ochoa', v:'🖥️ Mantenimiento PC'},
+  {s:'★★★★★', t:'"Mi celular perdía señal de internet constantemente. Fonsec revisó el equipo y encontró que el chip de señal estaba dañado. Lo reemplazó y la conexión quedó estable."', a:'👩', n:'Diana Marcela Ruiz', v:'📱 Celular'}
+];
+
+const REVIEW_DECK_KEY = 'fonsec_review_deck_v1';
+const REVIEW_SHOW_COUNT = 12;
+
+function shuffleArray(arr) {
+  const a = arr.slice();
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+function renderBaseReviews() {
+  if (!reviewsGrid || !REVIEW_POOL.length) return;
+  let seen = [];
+  try { seen = JSON.parse(localStorage.getItem(REVIEW_DECK_KEY) || '[]'); } catch (_) { seen = []; }
+  let unseen = REVIEW_POOL.map((_, i) => i).filter(i => seen.indexOf(i) === -1);
+  if (unseen.length < REVIEW_SHOW_COUNT) {
+    unseen = REVIEW_POOL.map((_, i) => i);
+    seen = [];
+  }
+  const picked = shuffleArray(unseen).slice(0, REVIEW_SHOW_COUNT);
+  try { localStorage.setItem(REVIEW_DECK_KEY, JSON.stringify(seen.concat(picked))); } catch (_) {}
+
+  const frag = document.createDocumentFragment();
+  picked.forEach(idx => {
+    const r = REVIEW_POOL[idx];
+    const card = document.createElement('div');
+    card.className = 'review-card reveal';
+    card.innerHTML = `<div class="review-stars">${r.s}</div><p class="review-text">${r.t}</p><div class="review-author"><div class="review-avatar">${r.a}</div><div><span class="review-name">${r.n}</span><span class="review-service">${r.v}</span></div></div>`;
+    frag.appendChild(card);
+    revealObs.observe(card);
+  });
+  reviewsGrid.appendChild(frag);
+}
+renderBaseReviews();
+
 stars.forEach(star => {
   star.addEventListener('mouseenter', () => {
     const v = +star.dataset.value;
